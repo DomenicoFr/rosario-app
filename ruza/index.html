@@ -57,6 +57,7 @@
   h1 { font-size: 34px; line-height: 1.15; margin: 0 0 10px; }
   .dates { color: var(--muted); margin: 0 0 20px; }
   .dates b { color: var(--text); }
+  .guide { font-size: 19px; line-height: 1.45; margin: 0 0 18px; }
   .card { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 18px 20px; margin: 0 0 18px; }
   .open {
     display: block; text-align: center; background: var(--accent); color: var(--bg); text-decoration: none;
@@ -205,7 +206,7 @@
     var button = el('a', 'open', 'Otvoriť v aplikácii Rosario');
     button.href = appUrl;
     open.appendChild(button);
-    var missing = el('p', 'hint missing', 'Aplikácia sa neotvorila? Najprv si ju stiahnite alebo aktualizujte na najnovšiu verziu a potom ťuknite na odkaz v správe znova.');
+    var missing = el('p', 'hint missing', 'Aplikácia sa neotvorila? Stiahnite si ju zadarmo (tlačidlá nižšie) a potom ťuknite na odkaz v správe znova.');
     missing.hidden = true;
     open.appendChild(missing);
     // iPhone nevie sám prejsť do obchodu, keď appku nemá: ak stránka po chvíli stále svieti, poradíme
@@ -253,7 +254,22 @@
   if (next) { dates.appendChild(document.createTextNode((since ? ' · ' : '') + 'ďalšia výmena ')); dates.appendChild(el('b', null, next)); }
   if (since || next) main.appendChild(dates);
 
-  main.appendChild(openCard(lead));
+  // Starý odkaz z histórie chatu: ďalšia výmena už bola, tajomstvá sa medzitým zmenili
+  var now = new Date();
+  var today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+  if (next && rose.x < today) {
+    var old = el('div', 'card notice');
+    old.appendChild(el('p', null, 'Tento zoznam je už starý.')).style.fontWeight = 'bold';
+    old.appendChild(el('p', 'hint', 'Výmena tajomstiev ' + next + ' už bola. Poproste horliteľa o novú správu.'));
+    main.appendChild(old);
+  }
+
+  // Odovzdanie ruže: hlavné je otvoriť ju v appke. Členovi stačí nájsť svoje meno, appka je až pod zoznamom.
+  if (lead) {
+    main.appendChild(openCard(true));
+  } else {
+    main.appendChild(el('p', 'guide', 'Nájdite svoje meno v zozname nižšie. Pri ňom je tajomstvo, ktoré sa modlíte. Aplikáciu na to nepotrebujete.'));
+  }
 
   if (Array.isArray(rose.u) && rose.u.length) {
     main.appendChild(el('h2', null, 'Úmysly'));
@@ -290,6 +306,11 @@
     all.appendChild(box);
   });
   main.appendChild(all);
+
+  if (!lead) {
+    main.appendChild(el('h2', null, 'Máte aplikáciu Rosario?'));
+    main.appendChild(openCard(false));
+  }
   }
 })();
 </script>
