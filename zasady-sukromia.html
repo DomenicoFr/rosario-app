@@ -5,17 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rosario – Zásady ochrany súkromia</title>
 <style>
-  body { font-family: Georgia, serif; max-width: 680px; margin: 0 auto; padding: 24px 16px 48px; line-height: 1.6; color: #2b2b2b; background: #fbf8f2; }
-  h1 { font-size: 1.6em; margin-bottom: 0.2em; }
-  h2 { font-size: 1.15em; margin-top: 1.8em; }
-  .date { color: #777; margin-top: 0; }
-  hr { border: none; border-top: 1px solid #ddd; margin: 40px 0; }
+  :root { --text:#2B2118; --tlm:#5A4E42; --bg:#FBF9F4; --hl:#6B4221; --ciara:#E6E0D2; --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif; }
+  @media (prefers-color-scheme: dark) { :root { --text:#F3EBDF; --tlm:#C4B8A9; --bg:#1A140F; --hl:#D6A875; --ciara:#3A3128; } }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; max-width: 680px; margin: 0 auto; padding: 24px 16px 48px; line-height: 1.65; color: var(--text); background: var(--bg); -webkit-text-size-adjust: 100%; }
+  a { color: var(--hl); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid #B08D2E; outline-offset: 3px; border-radius: 4px; }
+  h1, h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; }
+  h1 { font-size: 1.8em; line-height: 1.15; margin-bottom: 0.2em; }
+  h2 { font-size: 1.25em; margin-top: 1.8em; }
+  .date { color: var(--tlm); margin-top: 0; }
+  hr { border: none; border-top: 1px solid var(--ciara); margin: 40px 0; }
 </style>
 </head>
 <body>
 <p><a href="./">← Rosario</a></p>
 <h1>Rosario – Zásady ochrany súkromia</h1>
-<p class="date">Platné od 30. novembra 2026</p>
+<p class="date">Platné od 5. decembra 2026</p>
 
 <p>Aplikácia Rosario je bezplatná modlitebná aplikácia bez reklám. Vytvoril ju jeden človek ako súkromná osoba.</p>
 
@@ -31,7 +36,10 @@
 <h2>Ruža – Živý ruženec</h2>
 <p>Ak vediete ružu Živého ruženca, môžete si do aplikácie zapísať jej názov, mená členov (tak, ako ich sami napíšete), ich tajomstvá, úmysly a dátumy výmeny tajomstiev. Tieto údaje sa ukladajú len vo vašom telefóne spolu s nastaveniami a zahŕňajú sa do bežnej zálohy telefónu (Google alebo iCloud, ak ju máte zapnutú), aby ste o ne neprišli pri výmene telefónu. Ružu môžete v aplikácii kedykoľvek zmazať.</p>
 <p>Členstvo v ruži môže prezrádzať náboženské presvedčenie. Aplikácia preto tieto údaje nikam neodosiela a autor aplikácie k nim nemá prístup. Z telefónu odídu len vtedy, keď ich sami pošlete: zoznam tajomstiev posiela horliteľ ruže cez WhatsApp, SMS alebo inú aplikáciu, ktorú si sám vyberie, a dostanú ho len tí, ktorým ho pošle.</p>
-<p>V správe je odkaz na stránku aplikácie (domenicofr.github.io/rosario-app/ruza/). Zoznam ruže je v časti odkazu za znakom #, ktorú prehliadač na server neposiela: stránka ho len zobrazí vo vašom prehliadači a nikde sa neukladá. Stránku poskytuje GitHub Pages; pri jej otvorení prehliadač ako pri každej webovej stránke pošle GitHubu bežné technické údaje (napríklad IP adresu), ale nie zoznam ruže. Ak máte aplikáciu Rosario, stránka ju otvorí a ruža sa uloží do vášho telefónu; vyberiete si v nej svoje meno, aby ste videli svoje tajomstvo. Ten istý odkaz aplikácia ukáže aj ako QR kód, ktorý sa vytvorí priamo v telefóne.</p>
+<p>V správe je odkaz na stránku aplikácie (mojchram.sk/rosario/ruza/). Zoznam ruže je v časti odkazu za znakom #, ktorú prehliadač na server neposiela: stránka ho len zobrazí vo vašom prehliadači a nikde sa neukladá. Stránku poskytuje Firebase Hosting (Google); pri jej otvorení prehliadač ako pri každej webovej stránke pošle Googlu bežné technické údaje (napríklad IP adresu), ale nie zoznam ruže. Staršie odkazy ešte vedú cez GitHub Pages, ktorý ich prepošle na novú adresu; GitHub pri tom dostane rovnaké bežné technické údaje, ale nie zoznam ruže. Ak máte aplikáciu Rosario, stránka ju otvorí a ruža sa uloží do vášho telefónu; vyberiete si v nej svoje meno, aby ste videli svoje tajomstvo. Ten istý odkaz aplikácia ukáže aj ako QR kód, ktorý sa vytvorí priamo v telefóne.</p>
+
+<h2>Audio ruženec</h2>
+<p>Nahrávky ruženca (po slovensky, rímskokatolícky a gréckokatolícky, ženský a mužský hlas) sú pribalené priamo v aplikácii. Nič sa nesťahuje ani neodosiela a fungujú bez internetu, bez účtu a bez analytiky. Hlasy sú vytvorené umelou inteligenciou z textov modlitieb; pri používaní aplikácie sa s ich tvorcom nekomunikuje. Zvuk sa spustí len vtedy, keď sami ťuknete na „Prehrať“. Prehrávanie môže pokračovať aj na pozadí a pri zhasnutom displeji; na Androide sa vtedy zobrazí oznámenie s ovládaním prehrávania (nie je to pripomienka). Aplikácia si v nastaveniach pamätá len zvolenú rýchlosť prehrávania a do konca dňa miesto, kde ste v ktorom ruženci prestali počúvať (o polnoci alebo po ťuknutí na „Dokončiť počúvanie“ sa zabudne). Pri vypočutí celého tajomstva ho označí ako dnes pomodlené, rovnako ako pri počítadle. Nepotrebuje mikrofón ani žiadne nové osobné údaje.</p>
 
 <h2>Povolenia</h2>
 <ul>
@@ -56,7 +64,7 @@
 <hr>
 
 <h1 id="en">Rosario – Privacy Policy</h1>
-<p class="date">Effective from 30 November 2026</p>
+<p class="date">Effective from 5 December 2026</p>
 
 <p>Rosario is a free prayer app with no ads, made by one person as a private individual.</p>
 
@@ -72,7 +80,10 @@
 <h2>Living Rosary group</h2>
 <p>If you lead a Living Rosary group (a “rose”), you can enter its name, the members' names (written as you choose), their mysteries, intentions and the dates when the mysteries change. This is stored only on your phone together with your settings and is included in your phone's regular backup (Google or iCloud, if enabled) so you don't lose it when you change phones. You can delete the group in the app at any time.</p>
 <p>Membership in a rosary group may reveal religious beliefs. The app therefore never sends this data anywhere and its author has no access to it. It leaves your phone only when you send it yourself: the leader sends the list of mysteries through WhatsApp, SMS or any other app they choose, and only the people they send it to receive it.</p>
-<p>The message contains a link to the app's website (domenicofr.github.io/rosario-app/ruza/). The list is in the part of the link after the # sign, which browsers never send to the server: the page only shows it in your browser and does not store it anywhere. The page is hosted on GitHub Pages; as with any website, your browser sends GitHub ordinary technical data (such as your IP address) when opening it, but not the list. If you have the Rosario app, the page opens it and the group is saved on your phone; you then choose your name to see your mystery. The app can also show the same link as a QR code, which is created on the phone itself.</p>
+<p>The message contains a link to the app's website (mojchram.sk/rosario/ruza/). The list is in the part of the link after the # sign, which browsers never send to the server: the page only shows it in your browser and does not store it anywhere. The page is hosted on Firebase Hosting (Google); as with any website, your browser sends Google ordinary technical data (such as your IP address) when opening it, but not the list. Older links still go through GitHub Pages, which forwards them to the new address; GitHub receives the same ordinary technical data in that case, but not the list. If you have the Rosario app, the page opens it and the group is saved on your phone; you then choose your name to see your mystery. The app can also show the same link as a QR code, which is created on the phone itself.</p>
+
+<h2>Audio rosary</h2>
+<p>The rosary recordings (in Slovak, Roman Catholic and Greek Catholic, with a female and a male voice) are built into the app. Nothing is downloaded or sent anywhere, and they work without an internet connection, an account or analytics. The voices were created with artificial intelligence from the prayer texts; the app does not communicate with their maker while you use it. Sound plays only when you tap “Play”. Playback may continue in the background and when the screen is off; on Android a notification with playback controls is then shown (it is not a reminder). The app remembers in its settings only the playback speed you choose and, until the end of the day, where you stopped listening in each rosary (forgotten at midnight or when you tap “Finish listening”). When you listen to a whole mystery it marks it as prayed today, just like the counter does. It needs no microphone and no new personal data.</p>
 
 <h2>Permissions</h2>
 <ul>

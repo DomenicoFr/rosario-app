@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://domenicofr.github.io/rosario-app/sitemap.xml
+# Pod mojchram.sk/rosario/ sa nepoužíva; adresy sú v spoločnom sitemap.xml v koreni domény
