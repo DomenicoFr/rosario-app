@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosario – Svatý růženec | modlitební aplikace zdarma</title>
+<meta name="description" content="Rosario je bezplatná aplikace pro modlitbu svatého růžence pro iPhone a Android. Korunka k Božímu milosrdenství, Pompejská novéna, litanie, novény a křížové cesty. Bez reklam, bez účtu, funguje i bez internetu.">
+<link rel="canonical" href="https://mojchram.sk/rosario/cs/">
+<link rel="alternate" hreflang="sk" href="https://mojchram.sk/rosario/">
+<link rel="alternate" hreflang="cs" href="https://mojchram.sk/rosario/cs/">
+<link rel="alternate" hreflang="x-default" href="https://mojchram.sk/rosario/">
+<meta name="theme-color" content="#F7F0E0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A140F" media="(prefers-color-scheme: dark)">
+<meta name="apple-itunes-app" content="app-id=6828379016">
+<link rel="icon" href="../ikona.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rosario – Svatý růženec">
+<meta property="og:description" content="Bezplatná aplikace pro modlitbu růžence. Bez reklam, funguje i bez internetu.">
+<meta property="og:url" content="https://mojchram.sk/rosario/cs/">
+<meta property="og:image" content="https://mojchram.sk/rosario/ikona.png">
+<meta property="og:locale" content="cs_CZ">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Rosario – Svatý růženec",
+  "operatingSystem": "iOS, Android",
+  "applicationCategory": "LifestyleApplication",
+  "inLanguage": ["sk", "en", "hu", "cs"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "url": "https://mojchram.sk/rosario/cs/",
+  "sameAs": [
+    "https://apps.apple.com/cz/app/id6828379016",
+    "https://play.google.com/store/apps/details?id=sk.rosario.app",
+    "https://www.instagram.com/rosarioappka/",
+    "https://www.facebook.com/profile.php?id=61596998283880"
+  ]
+}
+</script>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--hl:#6B4221;--btn:#6B4221;--btn-h:#54331a;--btn-t:#fff;--zlata:#B08D2E;--zlaty-text:#84651A;--text:#2B2118;--tlm:#5A4E42;--bg:#FBF9F4;--karta:#FFFCF5;--ciara:#E6E0D2;--ram:#1d1713;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--hl:#D6A875;--btn:#D6A875;--btn-h:#E6BF92;--btn-t:#1A140F;--zlata:#C9A54A;--zlaty-text:#D9BA6A;--text:#F3EBDF;--tlm:#C4B8A9;--bg:#1A140F;--karta:#251E17;--ciara:#3A3128;--ram:#000}}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font:18px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--hl);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--zlaty-text);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--karta);padding:10px 16px;border-radius:8px;z-index:20}
+.skip:focus{left:8px}
+.w{max-width:1120px;margin:0 auto;padding:0 28px}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.brand{display:flex;gap:11px;align-items:center;font-family:var(--serif);font-weight:600;font-size:21px;color:var(--text);text-decoration:none}
+.brand img{border-radius:9px}
+header nav{display:flex;gap:28px;align-items:center;font-size:16px}
+header nav a{color:var(--tlm);text-decoration:none;padding:10px 0}
+header nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 26px;border-radius:10px;border:0;background:var(--btn);color:var(--btn-t)!important;font-weight:600;font-size:17px;line-height:1.2;font-family:inherit;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:var(--btn-h)}
+.btn[hidden]{display:none}
+.btn.sm{min-height:44px;padding:0 20px;font-size:16px}
+.btn.ghost{background:transparent;color:var(--text)!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tlm) 55%,transparent)}
+.btn.ghost:hover{background:transparent;box-shadow:inset 0 0 0 1.5px var(--tlm)}
+.btn svg{width:21px;height:21px;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(42px,6.2vw,76px);line-height:1.05}
+h1 em{display:block;font-style:italic;font-weight:500;color:var(--hl)}
+h2{font-size:clamp(30px,3.7vw,44px);line-height:1.14}
+h3{font-size:20px;line-height:1.3}
+.rule{border:0;height:2px;width:72px;background:var(--zlata);margin:30px 0 0}
+.lead{font-size:21px;color:var(--tlm);max-width:30em;margin:24px 0 32px}
+.intro{font-size:20px;color:var(--tlm);max-width:36em;margin-top:14px}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--zlaty-text);margin-bottom:16px}
+.stores{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.stores a{display:block;border-radius:9px}.stores img{height:52px;width:auto}
+.ticks{list-style:none;padding:0;display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:26px;font-size:16px;color:var(--tlm)}
+.ticks li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--zlata);margin-right:9px;vertical-align:middle}
+section{padding:96px 0;scroll-margin-top:72px}
+.line{border-top:1px solid var(--ciara)}
+.hero{padding:64px 0 96px}
+.dva{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.phone{border-radius:44px;overflow:hidden;box-shadow:0 0 0 9px var(--ram),0 40px 80px -34px rgba(60,45,10,.5);max-width:310px;margin:0 auto;background:var(--ram)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 56px;margin-top:52px}
+.f{padding:30px 0;border-top:1px solid var(--ciara)}
+.f .n{display:block;font-family:Georgia,serif;font-size:15px;color:var(--zlaty-text);letter-spacing:.1em;margin-bottom:12px}
+.f p{color:var(--tlm);font-size:17px;margin-top:8px}
+.rosaries{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
+.mystery{position:relative;aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:var(--ram);margin:0;box-shadow:inset 0 0 0 1px var(--ciara)}
+.mystery img{width:100%;height:100%;object-fit:cover}
+.mystery::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(15,10,5,.88) 0%,rgba(15,10,5,.15) 55%,transparent 75%)}
+.mystery div{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;color:#fff}
+.mystery small{display:block;color:#FFD98A;text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:700;margin-bottom:4px}
+.mystery strong{display:block;font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.2}
+.today{position:absolute;top:14px;left:14px;z-index:1;background:#fff;color:#6B4221;font-size:14px;font-weight:700;padding:3px 12px;border-radius:4px;display:none}
+.mystery.is-today .today{display:block}
+.saints{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.paintings{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;height:460px}
+.paintings img{width:100%;height:100%;min-height:0;min-width:0;object-fit:cover;border-radius:6px}
+.paintings img:first-child{grid-row:span 2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.chips li{color:var(--tlm);padding:4px 14px;border-radius:4px;font-size:16px;box-shadow:inset 0 0 0 1px var(--ciara)}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:52px}
+.shots figure{margin:0}
+.shots img{border-radius:26px;box-shadow:0 0 0 6px var(--ram),0 24px 50px -24px rgba(60,45,10,.4);width:100%}
+.shots figcaption{text-align:center;color:var(--tlm);font-size:16px;margin-top:18px}
+.privacy{max-width:44em}
+.privacy p{color:var(--tlm);margin-top:16px;font-size:19px}
+.cta{text-align:center}
+.cta .intro{margin-inline:auto}
+.cta .stores{justify-content:center;margin-top:32px}
+.cta .logo{width:96px;height:96px;border-radius:22px;margin:0 auto 24px}
+.follow{margin-top:28px;font-size:17px;color:var(--tlm)}
+.sister{display:flex;gap:40px;align-items:center}
+.sister>img{border-radius:22px;flex:none}
+.langs{display:flex;gap:4px;align-items:center}
+.langs a.lang{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border-radius:8px;font-size:22px;line-height:1;opacity:.55;padding:0}
+.langs a.lang.on{opacity:1;box-shadow:inset 0 0 0 1.5px var(--ciara)}
+.langs a.lang:hover{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{border-top:1px solid var(--ciara);font-size:16px;color:var(--tlm);padding:36px 0}
+footer .w{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between}
+footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px}
+footer a{color:var(--tlm);display:inline-block;padding:9px 0}
+footer a.btn{color:var(--text)}
+footer .credits{flex-basis:100%;max-width:46em;font-size:15px}
+@media (max-width:900px){
+  header nav a:not(.btn):not(.lang){display:none}
+  header nav{gap:14px}
+  section{padding:64px 0}.hero{padding:36px 0 64px}
+  .dva,.saints{grid-template-columns:1fr;gap:44px}
+  .grid{grid-template-columns:1fr 1fr;gap:0 32px}
+  .rosaries{grid-template-columns:repeat(2,1fr)}
+  .shots{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 28px 6px;margin-inline:-28px;gap:22px}
+  .shots figure{scroll-snap-align:center}
+  .paintings{height:380px}
+  .sister{flex-direction:column;align-items:flex-start;gap:24px}
+}
+@media (max-width:560px){
+  body{font-size:17px}.w{padding:0 22px}
+  .grid{grid-template-columns:1fr}
+  .lead{font-size:19px}.intro{font-size:18px}
+  .row .btn{width:100%}
+  .phone{max-width:270px}
+  .shots{margin-inline:-22px;padding-inline:22px}
+  .mystery div{left:14px;right:14px;bottom:14px}.mystery strong{font-size:19px}
+  .hero .dva{text-align:left}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+<header>
+  <div class="w">
+    <a class="brand" href="./"><img src="../ikona.png" alt="" width="36" height="36">Rosario</a>
+    <nav aria-label="Hlavní nabídka">
+      <a href="#ruzence">Růžence</a>
+      <a href="#modlitby">Modlitby</a>
+      <a href="#soukromi">Soukromí</a>
+      <span class="langs"><a class="lang" href="../" hreflang="sk" lang="sk" title="Slovensky"><span aria-hidden="true">🇸🇰</span><span class="sr">Slovensky</span></a><a class="lang on" href="./" hreflang="cs" aria-current="page" title="Česky"><span aria-hidden="true">🇨🇿</span><span class="sr">Česky</span></a></span>
+      <a class="btn sm" href="#stahnout">Stáhnout</a>
+    </nav>
+  </div>
+</header>
+<main id="obsah">
+<section class="hero">
+  <div class="w dva">
+    <div>
+      <p class="eyebrow">Modlitební aplikace</p>
+      <h1>Svatý růženec <em>vždy po ruce</em></h1>
+      <hr class="rule" aria-hidden="true">
+      <p class="lead">Rosario vás klidně provede modlitbou růžence, desátek po desátku, s obrazem ke každému tajemství. K tomu Korunka k Božímu milosrdenství, Pompejská novéna, litanie a další modlitby.</p>
+      <div class="stores">
+        <a href="https://apps.apple.com/cz/app/id6828379016"><img src="../obrazky/app-store.png" alt="Stáhnout v App Store" width="161" height="54"></a>
+        <a href="https://play.google.com/store/apps/details?id=sk.rosario.app&amp;hl=cs"><img src="../obrazky/google-play.png" alt="Nyní na Google Play" width="140" height="54"></a>
+      </div>
+      <ul class="ticks">
+        <li>Zdarma</li>
+        <li>Bez reklam</li>
+        <li>Bez účtu</li>
+        <li>Funguje i bez internetu</li>
+      </ul>
+      <div class="row" style="margin-top:22px">
+        <a class="btn ghost" href="https://www.instagram.com/rosarioappka/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg>Sledujte nás na Instagramu @rosarioappka</a>
+        <a class="btn ghost" href="https://www.facebook.com/profile.php?id=61596998283880"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-8.2h2.8l.4-3.2h-3.2V7.6c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4v3.2h2.8V21z"/></svg>Jsme i na Facebooku</a>
+      </div>
+    </div>
+    <div class="phone"><img src="../obrazky/snimka-domov.jpg" alt="Domovská obrazovka aplikace Rosario s dnešním růžencem" width="603" height="1311"></div>
+  </div>
+</section>
+
+<section id="ruzence" class="line">
+  <div class="w">
+    <h2>Čtyři růžence</h2>
+    <p class="intro">Na úvodní obrazovce vždy čeká růženec na dnešní den. Ke každému tajemství je obraz od starých mistrů. Modlitby růžence si můžete přepnout i do latiny.</p>
+    <div class="rosaries">
+      <figure class="mystery" data-days="1 6">
+        <img src="../obrazky/radostny.jpg" alt="Zvěstování Páně, Fra Angelico" loading="lazy" style="object-position: 85% 50%">
+        <span class="today">Dnes</span>
+        <div><small>Pondělí a sobota</small><strong>Radostný růženec</strong></div>
+      </figure>
+      <figure class="mystery" data-days="4">
+        <img src="../obrazky/svetla.jpg" alt="Křest Páně, Verrocchio a Leonardo da Vinci" loading="lazy" style="object-position: 50% 20%">
+        <span class="today">Dnes</span>
+        <div><small>Čtvrtek</small><strong>Růženec světla</strong></div>
+      </figure>
+      <figure class="mystery" data-days="2 5">
+        <img src="../obrazky/bolestny.jpg" alt="Ježíš v Getsemanské zahradě, Carl Bloch" loading="lazy">
+        <span class="today">Dnes</span>
+        <div><small>Úterý a pátek</small><strong>Bolestný růženec</strong></div>
+      </figure>
+      <figure class="mystery" data-days="0 3">
+        <img src="../obrazky/slavnostny.jpg" alt="Zmrtvýchvstání Páně" loading="lazy">
+        <span class="today">Dnes</span>
+        <div><small>Středa a neděle</small><strong>Slavný růženec</strong></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="modlitby" class="line">
+  <div class="w">
+    <h2>A další modlitby</h2>
+    <p class="intro">Všechno je přehledně na jednom místě a dá se rychle najít podle názvu i podle slov z textu.</p>
+    <div class="grid">
+      <div class="f"><span class="n" aria-hidden="true">01</span><h3>Novény</h3><p>Pompejská novéna na 54 dní s počítáním dní a připomínkami, novéna odevzdanosti, k Panně Marii rozvazující uzly, za duše v očistci a pobožnosti sv. Brigity.</p></div>
+      <div class="f"><span class="n" aria-hidden="true">02</span><h3>Boží milosrdenství</h3><p>Korunka k Božímu milosrdenství a krátké články o poselství svaté sestry Faustyny (slovensky).</p></div>
+      <div class="f"><span class="n" aria-hidden="true">03</span><h3>Litanie a modlitby</h3><p>Loretánská litanie, k Srdci Ježíšovu, ke sv. Josefovi, Anděl Páně, Duše Kristova, modlitby ke sv. Václavu, sv. Ludmile a dalším českým patronům.</p></div>
+      <div class="f"><span class="n" aria-hidden="true">04</span><h3>Křížové cesty</h3><p>Krátká křížová cesta a křížová cesta se sv. Faustynou.</p></div>
+      <div class="f"><span class="n" aria-hidden="true">05</span><h3>Živý růženec</h3><p>Zelátor rozdělí tajemství členům růže a pošle jim je jedním odkazem. Každý uvidí své tajemství i bez aplikace.</p></div>
+      <div class="f"><span class="n" aria-hidden="true">06</span><h3>Moje modlitby</h3><p>Vlastní modlitby a úmysly i s fotkou, uložené jen ve vašem telefonu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="line">
+  <div class="w">
+    <h2>Přizpůsobí se vám</h2>
+    <p class="intro">Písmo si zvětšíte podle sebe, večer se můžete modlit v tmavém režimu a aplikace nevydává žádné zvuky, takže ji klidně použijete i v kostele.</p>
+    <div class="shots" tabindex="0" role="group" aria-label="Ukázky obrazovek aplikace">
+      <figure><img src="../obrazky/snimka-desiatok.jpg" alt="Modlitba desátku" loading="lazy" width="603" height="1311"><figcaption>Desátek po desátku</figcaption></figure>
+      <figure><img src="../obrazky/snimka-novena.jpg" alt="Pompejská novéna" loading="lazy" width="603" height="1311"><figcaption>Pompejská novéna</figcaption></figure>
+      <figure><img src="../obrazky/snimka-dalsie.jpg" alt="Další modlitby" loading="lazy" width="603" height="1311"><figcaption>Další modlitby</figcaption></figure>
+      <figure><img src="../obrazky/snimka-domov.jpg" alt="Dnešní růženec" loading="lazy" width="603" height="1311"><figcaption>Dnešní růženec</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="soukromi" class="line">
+  <div class="w">
+    <div class="privacy">
+      <p class="eyebrow">Soukromí</p>
+      <h2>Vaše modlitba patří jen vám</h2>
+      <p>Rosario je úplně zdarma, bez reklam, bez účtu a bez sledování. Nic neposílá z vašeho telefonu a funguje i bez internetu, například v kostele bez signálu.</p>
+      <p><a href="../zasady-sukromia.html" hreflang="sk">Zásady ochrany soukromí</a> (slovensky, <a href="../zasady-sukromia.html#en" hreflang="en">anglicky</a>)</p>
+    </div>
+  </div>
+</section>
+
+<section class="line">
+  <div class="w">
+    <h2>Ve čtyřech jazycích</h2>
+    <p class="intro">Jazyk si vyberete při prvním otevření a kdykoli ho změníte v Nastavení.</p>
+    <div class="grid">
+      <div class="f"><span class="n" aria-hidden="true">CS</span><h3>Česky</h3><p>Svatý růženec, Korunka k Božímu milosrdenství, novény, litanie, křížové cesty, Živý růženec a Moje modlitby. Modlitby růžence i latinsky.</p></div>
+      <div class="f" lang="sk"><span class="n" aria-hidden="true">SK</span><h3>Slovensky</h3><p>Všetky ružence a modlitby, rímskokatolícky aj gréckokatolícky obrad, zamyslenia, evanjelium a ruženec na počúvanie.</p></div>
+      <div class="f"><span class="n" aria-hidden="true">EN · HU</span><h3>English · Magyarul</h3><p><span lang="en">The Holy Rosary for Roman and Byzantine Catholics.</span> <span lang="hu">A szent rózsafüzér és a pompeji novéna.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta line" id="stahnout">
+  <div class="w">
+    <img class="logo" src="../ikona.png" alt="Ikona aplikace Rosario" width="96" height="96">
+    <h2>Stáhněte si Rosario</h2>
+    <p class="intro">Pro iPhone, iPad a telefony s Androidem. Zdarma.</p>
+    <div class="stores">
+        <a href="https://apps.apple.com/cz/app/id6828379016"><img src="../obrazky/app-store.png" alt="Stáhnout v App Store" width="161" height="54"></a>
+        <a href="https://play.google.com/store/apps/details?id=sk.rosario.app&amp;hl=cs"><img src="../obrazky/google-play.png" alt="Nyní na Google Play" width="140" height="54"></a>
+      </div>
+    <p class="follow">Sledujte nás i na Instagramu <a href="https://www.instagram.com/rosarioappka/">@rosarioappka</a> a na <a href="https://www.facebook.com/profile.php?id=61596998283880">Facebooku</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <ul>
+      <li><a href="../zasady-sukromia.html" hreflang="sk">Zásady soukromí</a></li>
+      <li><a href="../zasady-sukromia.html#en" lang="en">Privacy Policy</a></li>
+      <li><a href="../" hreflang="sk" lang="sk">Rosario po slovensky</a></li>
+    </ul>
+    <div class="row" style="margin-top:0">
+      <a class="btn ghost sm" href="https://www.instagram.com/rosarioappka/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg>Instagram @rosarioappka</a>
+      <a class="btn ghost sm" href="https://www.facebook.com/profile.php?id=61596998283880"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-8.2h2.8l.4-3.2h-3.2V7.6c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4v3.2h2.8V21z"/></svg>Facebook</a>
+    </div>
+    <p class="credits">České texty modliteb jsou převzaty z veřejných stránek, zejména z modlitba.cz a fatym.com. Zdroj je uveden u modliteb v aplikaci. Obrazy jsou volně dostupná díla z Wikimedia Commons.</p>
+    <p>© 2026 Rosario</p>
+  </div>
+</footer>
+
+<script>
+  // Označí ruženec, ktorý sa modlí dnes
+  var d = String(new Date().getDay());
+  document.querySelectorAll('.mystery').forEach(function (el) {
+    if (el.dataset.days.split(' ').indexOf(d) >= 0) el.classList.add('is-today');
+  });
+</script>
+</body>
+</html>

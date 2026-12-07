@@ -81,20 +81,23 @@
   .notice { border-left: 5px solid var(--gold); }
   .error { border-left: 5px solid var(--rose); }
   footer { margin-top: 34px; color: var(--muted); font-size: 16px; }
+  .langs { margin-left: auto; display: flex; gap: 6px; }
+  .langs button { font-size: 24px; line-height: 1; padding: 8px 9px; border-radius: 10px; border: 2px solid transparent; background: none; cursor: pointer; opacity: .55; }
+  .langs button.on { opacity: 1; border-color: var(--line); background: var(--card); }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><a href="../"><img src="../ikona.png" alt="" width="38" height="38">Rosario</a></header>
+  <header><a href="../"><img src="../ikona.png" alt="" width="38" height="38">Rosario</a><span id="jazyky" class="langs"></span></header>
 
   <main id="obsah">
     <p class="eyebrow">Ruža – Živý ruženec</p>
     <h1>Ruža</h1>
-    <noscript><div class="card error">Na zobrazenie ruže treba v prehliadači zapnúť JavaScript.</div></noscript>
+    <noscript><div class="card error">Na zobrazenie ruže treba v prehliadači zapnúť JavaScript. / Pro zobrazení růže je třeba v prohlížeči zapnout JavaScript.</div></noscript>
   </main>
 
   <footer>
-    <p>Zoznam ruže je len v odkaze, ktorý vám poslal horliteľ. Táto stránka ho ukáže priamo vo vašom telefóne a nikam ho neposiela.
+    <p id="paticka">Zoznam ruže je len v odkaze, ktorý vám poslal horliteľ. Táto stránka ho ukáže priamo vo vašom telefóne a nikam ho neposiela.
     <a href="../zasady-sukromia.html">Zásady ochrany súkromia</a></p>
   </footer>
 </div>
@@ -105,12 +108,110 @@
   var GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=sk.rosario.app&hl=sk';
 
   // Tajomstvá rímskeho ruženca v poradí ruže (rovnaké ako v aplikácii, sk_roman)
-  var GROUPS = [
+  var GROUPS_SK = [
     ['Radostný ruženec', 'radostné', ['Zvestovanie Panne Márii', 'Navštívenie Alžbety', 'Narodenie Ježiša', 'Obetovanie Ježiša v chráme', 'Nájdenie Ježiša v chráme']],
     ['Ruženec svetla', 'svetla', ['Krst Ježiša v Jordáne', 'Svadba v Káne', 'Hlásanie Božieho kráľovstva', 'Premenenie Ježiša na vrchu', 'Ustanovenie Eucharistie']],
     ['Bolestný ruženec', 'bolestné', ['Ježiš sa modlí v Getsemanskej záhrade', 'Ježiš je bičovaný', 'Ježiš je korunovaný tŕním', 'Ježiš nesie kríž', 'Ježiš je ukrižovaný']],
     ['Slávnostný ruženec', 'slávnostné', ['Zmŕtvychvstanie Ježiša', 'Nanebovstúpenie Ježiša', 'Zoslanie Ducha Svätého', 'Nanebovzatie Panny Márie', 'Korunovanie Panny Márie']]
   ];
+  // Rovnako po česky (cs_roman v aplikácii)
+  var GROUPS_CS = [
+    ['Radostný růženec', 'radostné', ['Zvěstování Panny Marie', 'Navštívení Alžběty', 'Narození Ježíše', 'Obětování Ježíše v chrámě', 'Nalezení Ježíše v chrámě']],
+    ['Růženec světla', 'světla', ['Křest v Jordánu', 'Svatba v Káně', 'Hlásání Božího království', 'Proměnění Páně', 'Ustanovení eucharistie']],
+    ['Bolestný růženec', 'bolestné', ['Modlitba v Getsemanech', 'Bičování', 'Korunování trním', 'Nesení kříže', 'Ukřižování']],
+    ['Slavný růženec', 'slavné', ['Zmrtvýchvstání', 'Nanebevstoupení', 'Seslání Ducha svatého', 'Nanebevzetí Panny Marie', 'Korunování Panny Marie']]
+  ];
+
+  // Jazyk: ?l=cs v odkaze od českého zelátora, potom vlajočka, ktorú si človek vybral, potom jazyk prehliadača
+  var TEXTS = {
+    "sk": {
+      "appStore": "Stiahnuť na App Store",
+      "googlePlay": "Získajte to na Google Play",
+      "free": "Aplikácia Rosario je zadarmo, bez reklám a bez registrácie.",
+      "emptyTitle": "Tu sa zobrazuje ruža Živého ruženca.",
+      "emptyText": "Otvorte odkaz, ktorý vám poslal horliteľ vašej ruže (napríklad cez WhatsApp alebo SMS). Ukáže sa v ňom, ktoré tajomstvo sa modlíte.",
+      "handTitle": "Tento odkaz slúži na odovzdanie ruže novému horliteľovi.",
+      "handText": "Otvorte ho v telefóne nového horliteľa. Ruža sa uloží do aplikácie Rosario a dá sa v nej upravovať.",
+      "open": "Otvoriť v aplikácii Rosario",
+      "missing": "Aplikácia sa neotvorila? Stiahnite si ju zadarmo (tlačidlá nižšie) a potom ťuknite na odkaz v správe znova.",
+      "getIt": "Ak aplikáciu ešte nemáte alebo máte staršiu verziu, stiahnite si ju zadarmo a potom ťuknite na odkaz znova:",
+      "facebook": "Ak ste odkaz otvorili vo Facebooku alebo Messengeri a tlačidlo nefunguje, otvorte stránku v prehliadači (Safari alebo Chrome).",
+      "oldTitle": "Tento prehliadač ružu neukáže.",
+      "oldText": "Ruža sa však dá otvoriť priamo v aplikácii Rosario tlačidlom nižšie.",
+      "brokenTitle": "Tento odkaz sa nedá prečítať.",
+      "brokenText": "Možno sa pri kopírovaní neskopíroval celý. Poproste horliteľa, aby vám ho poslal znova.",
+      "rose": "Ruža",
+      "since": "Tajomstvá od ",
+      "next": "ďalšia výmena ",
+      "staleTitle": "Tento zoznam je už starý.",
+      "staleA": "Výmena tajomstiev ",
+      "staleB": " už bola. Poproste horliteľa o novú správu.",
+      "guide": "Nájdite svoje meno v zozname nižšie. Pri ňom je tajomstvo, ktoré sa modlíte. Aplikáciu na to nepotrebujete.",
+      "intentions": "Úmysly",
+      "mysteries": "Tajomstvá",
+      "freeSeat": "voľné",
+      "haveApp": "Máte aplikáciu Rosario?",
+      "eyebrow": "Ruža – Živý ruženec",
+      "footer": "Zoznam ruže je len v odkaze, ktorý vám poslal horliteľ. Táto stránka ho ukáže priamo vo vašom telefóne a nikam ho neposiela.",
+      "privacy": "Zásady ochrany súkromia",
+      "noscript": "Na zobrazenie ruže treba v prehliadači zapnúť JavaScript."
+    },
+    "cs": {
+      "appStore": "Stáhnout v App Store",
+      "googlePlay": "Nyní na Google Play",
+      "free": "Aplikace Rosario je zdarma, bez reklam a bez registrace.",
+      "emptyTitle": "Tady se zobrazuje růže Živého růžence.",
+      "emptyText": "Otevřete odkaz, který vám poslal zelátor vaší růže (například přes WhatsApp nebo SMS). Ukáže se v něm, které tajemství se modlíte.",
+      "handTitle": "Tento odkaz slouží k předání růže novému zelátorovi.",
+      "handText": "Otevřete ho v telefonu nového zelátora. Růže se uloží do aplikace Rosario a dá se v ní upravovat.",
+      "open": "Otevřít v aplikaci Rosario",
+      "missing": "Aplikace se neotevřela? Stáhněte si ji zdarma (tlačítka níže) a pak klepněte na odkaz ve zprávě znovu.",
+      "getIt": "Pokud aplikaci ještě nemáte nebo máte starší verzi, stáhněte si ji zdarma a pak klepněte na odkaz znovu:",
+      "facebook": "Pokud jste odkaz otevřeli ve Facebooku nebo Messengeru a tlačítko nefunguje, otevřete stránku v prohlížeči (Safari nebo Chrome).",
+      "oldTitle": "Tento prohlížeč růži neukáže.",
+      "oldText": "Růži však lze otevřít přímo v aplikaci Rosario tlačítkem níže.",
+      "brokenTitle": "Tento odkaz nelze přečíst.",
+      "brokenText": "Možná se při kopírování nezkopíroval celý. Poproste zelátora, aby vám ho poslal znovu.",
+      "rose": "Růže",
+      "since": "Tajemství od ",
+      "next": "další výměna ",
+      "staleTitle": "Tento seznam je už starý.",
+      "staleA": "Výměna tajemství ",
+      "staleB": " už proběhla. Poproste zelátora o novou zprávu.",
+      "guide": "Najděte své jméno v seznamu níže. U něj je tajemství, které se modlíte. Aplikaci k tomu nepotřebujete.",
+      "intentions": "Úmysly",
+      "mysteries": "Tajemství",
+      "freeSeat": "volné",
+      "haveApp": "Máte aplikaci Rosario?",
+      "eyebrow": "Růže – Živý růženec",
+      "footer": "Seznam růže je jen v odkazu, který vám poslal zelátor. Tato stránka ho ukáže přímo ve vašem telefonu a nikam ho neposílá.",
+      "privacy": "Zásady ochrany soukromí",
+      "noscript": "Pro zobrazení růže je třeba v prohlížeči zapnout JavaScript."
+    }
+  };
+  var LANG = (/[?&]l=(sk|cs)\b/.exec(location.search) || [])[1];
+  if (!LANG) { try { LANG = localStorage.getItem('rosarioLang'); } catch (e) {} }
+  if (LANG !== 'sk' && LANG !== 'cs') LANG = /^cs\b/i.test(navigator.language || '') ? 'cs' : 'sk';
+  var T = TEXTS[LANG];
+  var GROUPS = LANG === 'cs' ? GROUPS_CS : GROUPS_SK;
+  document.documentElement.lang = LANG;
+  document.querySelector('.eyebrow').textContent = T.eyebrow;
+  document.querySelector('h1').textContent = T.rose;
+  document.getElementById('paticka').textContent = T.footer + ' ';
+  var privacy = el('a', null, T.privacy); privacy.href = '../zasady-sukromia.html';
+  document.getElementById('paticka').appendChild(privacy);
+  // Vlajočky na prepnutie jazyka; voľba sa zapamätá a stránka sa ukáže znova
+  ['sk', 'cs'].forEach(function (l) {
+    var b = el('button', 'lang' + (l === LANG ? ' on' : ''), l === 'sk' ? '🇸🇰' : '🇨🇿');
+    b.type = 'button';
+    b.setAttribute('aria-label', l === 'sk' ? 'Slovensky' : 'Česky');
+    b.setAttribute('aria-pressed', l === LANG ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      try { localStorage.setItem('rosarioLang', l); } catch (e) {}
+      location.replace(location.pathname + (l === 'cs' ? '?l=cs' : '?l=sk') + location.hash);
+    });
+    document.getElementById('jazyky').appendChild(b);
+  });
 
   var main = document.getElementById('obsah');
 
@@ -165,10 +266,10 @@
   function stores() {
     var box = el('div', 'stores');
     var a = el('a'); a.href = APP_STORE;
-    var ai = el('img'); ai.src = '../obrazky/app-store.png'; ai.alt = 'Stiahnuť na App Store'; ai.width = 161; ai.height = 54;
+    var ai = el('img'); ai.src = '../obrazky/app-store.png'; ai.alt = T.appStore; ai.width = 161; ai.height = 54;
     a.appendChild(ai);
     var g = el('a'); g.href = GOOGLE_PLAY;
-    var gi = el('img'); gi.src = '../obrazky/google-play.png'; gi.alt = 'Získajte to na Google Play'; gi.width = 140; gi.height = 54;
+    var gi = el('img'); gi.src = '../obrazky/google-play.png'; gi.alt = T.googlePlay; gi.width = 140; gi.height = 54;
     g.appendChild(gi);
     box.appendChild(a); box.appendChild(g);
     return box;
@@ -180,15 +281,15 @@
     card.appendChild(el('p', 'hint', text));
     main.appendChild(card);
     var get = el('div', 'card');
-    get.appendChild(el('p', 'hint', 'Aplikácia Rosario je zadarmo, bez reklám a bez registrácie.'));
+    get.appendChild(el('p', 'hint', T.free));
     get.appendChild(stores());
     main.appendChild(get);
   }
 
   var data = location.hash.replace(/^#/, '').replace(/^d=/, '');
   if (!data) {
-    showMessage('notice', 'Tu sa zobrazuje ruža Živého ruženca.',
-      'Otvorte odkaz, ktorý vám poslal horliteľ vašej ruže (napríklad cez WhatsApp alebo SMS). Ukáže sa v ňom, ktoré tajomstvo sa modlíte.');
+    showMessage('notice', T.emptyTitle,
+      T.emptyText);
     return;
   }
   // Tlačidlo, ktoré otvorí ružu v aplikácii; údaje idú v ?d=, lebo intent:// používa # pre seba
@@ -200,13 +301,13 @@
   function openCard(lead) {
     var open = el('div', 'card' + (lead ? ' notice' : ''));
     if (lead) {
-      open.appendChild(el('p', null, 'Tento odkaz slúži na odovzdanie ruže novému horliteľovi.')).style.fontWeight = 'bold';
-      open.appendChild(el('p', 'hint', 'Otvorte ho v telefóne nového horliteľa. Ruža sa uloží do aplikácie Rosario a dá sa v nej upravovať.'));
+      open.appendChild(el('p', null, T.handTitle)).style.fontWeight = 'bold';
+      open.appendChild(el('p', 'hint', T.handText));
     }
-    var button = el('a', 'open', 'Otvoriť v aplikácii Rosario');
+    var button = el('a', 'open', T.open);
     button.href = appUrl;
     open.appendChild(button);
-    var missing = el('p', 'hint missing', 'Aplikácia sa neotvorila? Stiahnite si ju zadarmo (tlačidlá nižšie) a potom ťuknite na odkaz v správe znova.');
+    var missing = el('p', 'hint missing', T.missing);
     missing.hidden = true;
     open.appendChild(missing);
     // iPhone nevie sám prejsť do obchodu, keď appku nemá: ak stránka po chvíli stále svieti, poradíme
@@ -222,9 +323,9 @@
         missing.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }, 1800);
     });
-    open.appendChild(el('p', 'hint', 'Ak aplikáciu ešte nemáte alebo máte staršiu verziu, stiahnite si ju zadarmo a potom ťuknite na odkaz znova:'));
+    open.appendChild(el('p', 'hint', T.getIt));
     open.appendChild(stores());
-    open.appendChild(el('p', 'hint small', 'Ak ste odkaz otvorili vo Facebooku alebo Messengeri a tlačidlo nefunguje, otvorte stránku v prehliadači (Safari alebo Chrome).'));
+    open.appendChild(el('p', 'hint small', T.facebook));
     return open;
   }
 
@@ -233,25 +334,25 @@
   function show(rose, oldBrowser) {
   if (!rose) {
     if (oldBrowser) {
-      showMessage('notice', 'Tento prehliadač ružu neukáže.',
-        'Ruža sa však dá otvoriť priamo v aplikácii Rosario tlačidlom nižšie.');
+      showMessage('notice', T.oldTitle,
+        T.oldText);
       main.insertBefore(openCard(false), main.querySelector('.card').nextSibling);
       return;
     }
-    showMessage('error', 'Tento odkaz sa nedá prečítať.',
-      'Možno sa pri kopírovaní neskopíroval celý. Poproste horliteľa, aby vám ho poslal znova.');
+    showMessage('error', T.brokenTitle,
+      T.brokenText);
     return;
   }
 
   var lead = rose.lead === true;
-  main.querySelector('h1').textContent = rose.n || 'Ruža';
-  document.title = (rose.n || 'Ruža') + ' · Rosario';
+  main.querySelector('h1').textContent = rose.n || T.rose;
+  document.title = (rose.n || T.rose) + ' · Rosario';
 
   var since = formatDate(rose.s);
   var next = formatDate(rose.x);
   var dates = el('p', 'dates');
-  if (since) { dates.appendChild(document.createTextNode('Tajomstvá od ')); dates.appendChild(el('b', null, since)); }
-  if (next) { dates.appendChild(document.createTextNode((since ? ' · ' : '') + 'ďalšia výmena ')); dates.appendChild(el('b', null, next)); }
+  if (since) { dates.appendChild(document.createTextNode(T.since)); dates.appendChild(el('b', null, since)); }
+  if (next) { dates.appendChild(document.createTextNode((since ? ' · ' : '') + T.next)); dates.appendChild(el('b', null, next)); }
   if (since || next) main.appendChild(dates);
 
   // Starý odkaz z histórie chatu: ďalšia výmena už bola, tajomstvá sa medzitým zmenili
@@ -259,8 +360,8 @@
   var today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
   if (next && rose.x < today) {
     var old = el('div', 'card notice');
-    old.appendChild(el('p', null, 'Tento zoznam je už starý.')).style.fontWeight = 'bold';
-    old.appendChild(el('p', 'hint', 'Výmena tajomstiev ' + next + ' už bola. Poproste horliteľa o novú správu.'));
+    old.appendChild(el('p', null, T.staleTitle)).style.fontWeight = 'bold';
+    old.appendChild(el('p', 'hint', T.staleA + next + T.staleB));
     main.appendChild(old);
   }
 
@@ -268,11 +369,11 @@
   if (lead) {
     main.appendChild(openCard(true));
   } else {
-    main.appendChild(el('p', 'guide', 'Nájdite svoje meno v zozname nižšie. Pri ňom je tajomstvo, ktoré sa modlíte. Aplikáciu na to nepotrebujete.'));
+    main.appendChild(el('p', 'guide', T.guide));
   }
 
   if (Array.isArray(rose.u) && rose.u.length) {
-    main.appendChild(el('h2', null, 'Úmysly'));
+    main.appendChild(el('h2', null, T.intentions));
     var card = el('div', 'card');
     var list = el('ul', 'intentions');
     rose.u.forEach(function (u) { list.appendChild(el('li', null, String(u))); });
@@ -289,7 +390,7 @@
     if (m >= 0 && m < 20 && seat.n) byMystery[m].push(String(seat.n));
   });
 
-  main.appendChild(el('h2', null, 'Tajomstvá'));
+  main.appendChild(el('h2', null, T.mysteries));
   var all = el('div', 'card');
   GROUPS.forEach(function (group, g) {
     var box = el('div', 'group');
@@ -299,7 +400,7 @@
       row.appendChild(el('span', 'num', (j + 1) + '.'));
       var text = el('span', 'title');
       var names = byMystery[g * 5 + j];
-      text.appendChild(el('span', 'who' + (names.length ? '' : ' free'), names.length ? names.join(', ') : 'voľné'));
+      text.appendChild(el('span', 'who' + (names.length ? '' : ' free'), names.length ? names.join(', ') : T.freeSeat));
       text.appendChild(document.createTextNode(title));
       row.appendChild(text);
       box.appendChild(row);
@@ -309,7 +410,7 @@
   main.appendChild(all);
 
   if (!lead) {
-    main.appendChild(el('h2', null, 'Máte aplikáciu Rosario?'));
+    main.appendChild(el('h2', null, T.haveApp));
     main.appendChild(openCard(false));
   }
   }
