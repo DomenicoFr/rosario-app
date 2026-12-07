@@ -194,7 +194,7 @@
   // Tlačidlo, ktoré otvorí ružu v aplikácii; údaje idú v ?d=, lebo intent:// používa # pre seba
   var android = /Android/i.test(navigator.userAgent);
   var appUrl = android
-    ? 'intent://ruza?d=' + data + '#Intent;scheme=rosario;package=sk.rosario.app;S.browser_fallback_url=' + encodeURIComponent(GOOGLE_PLAY) + ';end'
+    ? 'intent://ruza?d=' + encodeURIComponent(data) + '#Intent;scheme=rosario;package=sk.rosario.app;S.browser_fallback_url=' + encodeURIComponent(GOOGLE_PLAY) + ';end'
     : 'rosario://ruza?d=' + data;
 
   function openCard(lead) {
@@ -284,6 +284,7 @@
   var byMystery = [];
   for (var i = 0; i < 20; i++) byMystery.push([]);
   rose.m.forEach(function (seat) {
+    if (!seat) return;
     var m = parseInt(seat.m, 10);
     if (m >= 0 && m < 20 && seat.n) byMystery[m].push(String(seat.n));
   });
